@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Analog-Clock-With-QasimJiho </title>
+<link rel="shortcut icon" href="clo.jpg" type="image/x-icon">
+
+<style>
+:root {
+  --bg: #f4f6f9;
+  --clock-bg: #ffffff;
+  --text: #111;
+  --hand: #111;
+  --second: #e74c3c;
+}
+
+body.dark {
+  --bg: #0f0f0f;
+  --clock-bg: #1c1c1c;
+  --text: #f5f5f5;
+  --hand: #f5f5f5;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  transition: 0.3s;
+}
+
+.container {
+  text-align: center;
+}
+
+.clock {
+  width: 280px;
+  height: 280px;
+  background: var(--clock-bg);
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.number {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  font-size: 18px;
+  color: var(--text);
+  transform: rotate(var(--r));
+}
+
+.number span {
+  display: block;
+  transform: rotate(calc(-1 * var(--r)));
+}
+
+.hand {
+  position: absolute;
+  width: 50%;
+  height: 4px;
+  background: var(--hand);
+  top: 50%;
+  left: 50%;
+  transform-origin: left;
+  transform: rotate(90deg);
+  border-radius: 5px;
+}
+
+.hand.hour { width: 35%; height: 6px; }
+.hand.minute { width: 45%; }
+.hand.second {
+  background: var(--second);
+  height: 2px;
+}
+
+.center {
+  width: 12px;
+  height: 12px;
+  background: var(--second);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+button {
+  margin-top: 25px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+body.dark button {
+  background: #fff;
+  color: #111;
+}
+
+.intr{
+    position: absolute;
+    top: 10px;
+    left: 43%;
+    color: var(--text);
+    text-align: center;
+    color: palevioletred;
+    font-weight: bold;
+    font-size: 20px;
+
+}
+    p{
+      color: rgb(12, 235, 160);
+    }
+    a {
+      color: #00acee;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    a:hover {
+      color: red;
+      transform: translateY(-5px)scale(1.);
+      transition: all.3 ease;
+      box-shadow: 0p 10px 15px rgba(0,0,0,.2);
+    }
+
+    .td{
+        position: absolute;
+        bottom: 80px;
+        left: 35%;
+        color: var(--text);
+        text-align: center;
+        font-size: 16px;
+        color: rgb(31, 15, 253);
+    }
+    .whatsapp-float {
+            right: 32px;
+            bottom: 32px;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 999;
+            background: #25d366;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .whatsapp-float img {
+            display: block;
+        }
+
+        .facebook-float {
+            position: fixed;
+            left: 18px;
+            bottom: 18px;
+            z-index: 999;
+            background: #1877f3;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .facebook-float img {
+            display: block;
+        }
+
+</style>
+</head>
+
+<body>
+
+    <div class="intr">
+    <h1>This Clock <br> Make<br> Qasim Jiho</h1>  
+    </div>
+    <a href="https://wwww.facebook.com/muhammad.qasim.412368" target="_blank" class="facebook-float"
+    aria-label="Visit Facebook">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook"
+        style="width:48px;height:48px;">
+</a>
+<a href="https://wa.me/+923125726553" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"
+        style="width:48px;height:48px;">
+</a>
+
+    <p class="td">Visit my official website: <a href="https://tv-drama.vercel.app" target="_blank">JAZZ-FREE-TV-BY-QASIMJIHO</a></p>
+<div class="container">
+  <div class="clock">
+    <div class="hand hour" id="hour"></div>
+    <div class="hand minute" id="minute"></div>
+    <div class="hand second" id="second"></div>
+    <div class="center"></div>
+
+    <!-- Numbers -->
+    <div class="number" style="--r:30deg"><span>1</span></div>
+    <div class="number" style="--r:60deg"><span>2</span></div>
+    <div class="number" style="--r:90deg"><span>3</span></div>
+    <div class="number" style="--r:120deg"><span>4</span></div>
+    <div class="number" style="--r:150deg"><span>5</span></div>
+    <div class="number" style="--r:180deg"><span>6</span></div>
+    <div class="number" style="--r:210deg"><span>7</span></div>
+    <div class="number" style="--r:240deg"><span>8</span></div>
+    <div class="number" style="--r:270deg"><span>9</span></div>
+    <div class="number" style="--r:300deg"><span>10</span></div>
+    <div class="number" style="--r:330deg"><span>11</span></div>
+    <div class="number" style="--r:360deg"><span>12</span></div>
+  </div>
+
+  <button id="toggle">Dark Mode</button>
+</div>
+
+<script>
+const hourHand = document.getElementById("hour");
+const minuteHand = document.getElementById("minute");
+const secondHand = document.getElementById("second");
+
+function updateClock() {
+  const now = new Date();
+  const seconds = now.getSeconds();
+  const minutes = now.getMinutes();
+  const hours = now.getHours();
+
+  const secondDeg = (seconds / 60) * 360 + 90;
+  const minuteDeg = (minutes / 60) * 360 + (seconds / 60) * 6 + 90;
+  const hourDeg = (hours % 12 / 12) * 360 + (minutes / 60) * 30 + 90;
+
+  secondHand.style.transform = `rotate(${secondDeg}deg)`;
+  minuteHand.style.transform = `rotate(${minuteDeg}deg)`;
+  hourHand.style.transform = `rotate(${hourDeg}deg)`;
+}
+
+
+setInterval(updateClock, 1000);
+updateClock();
+
+// Dark mode toggle
+document.getElementById("toggle").onclick = () => {
+  document.body.classList.toggle("dark");
+};
+</script>
+</body>
+</html>
